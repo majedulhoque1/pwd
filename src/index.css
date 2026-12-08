@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* ---- Engineering Instrument: design tokens ---- */
+:root {
+  color-scheme: light;
+  --ink:      #1c1917;   /* stone-900  primary text */
+  --ink-soft: #57534e;   /* stone-600  secondary    */
+  --line:     #e7e5e4;   /* stone-200  borders      */
+  --paper:    #faf9f7;   /* warm paper bg           */
+  --surface:  #ffffff;
+  --brand:    #0f766e;   /* teal-700   primary accent */
+  --brand-ink:#0b5c55;
+  --brand-wash:#f0fdfa;  /* teal-50 */
+  --money:    #065f46;   /* emerald-800 for totals  */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  /* subtle blueprint dot-grid for depth */
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.mono { font-family: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, "Cascadia Mono", "Segoe UI Mono", monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* focus-visible rings everywhere */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* new estimate row flash */
+@keyframes rowflash { from { background: var(--brand-wash); } to { background: transparent; } }
+.row-flash { animation: rowflash 1200ms var(--ease); }
+
+/* press feedback */
+.press { transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease); }
+.press:active { transform: scale(0.985); }
+
+/* segmented control pill */
+.seg-pill { transition: transform 280ms var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
