@@ -13,6 +13,7 @@ import { Segmented } from "./components/Segmented";
 import { Toolbar } from "./components/Toolbar";
 import { ImportReview } from "./components/ImportReview";
 import { InstallPrompt } from "./components/InstallPrompt";
+import { Splash } from "./components/Splash";
 
 export default function App() {
   const [project, setProject] = useState<Project>({ name_of_work: "", estimate_id: "", region: "dhaka", items: [] });
@@ -69,6 +70,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <Splash />
       <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={onFile} />
       {pending && <ImportReview result={pending} onConfirm={confirmImport} onCancel={() => setPending(null)} />}
       <InstallPrompt />

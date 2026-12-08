@@ -54,3 +54,16 @@ body {
 
 @keyframes installpop { from { transform: translateY(120%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .install-pop { animation: installpop 480ms var(--ease); }
+
+/* ---- Launch splash ---- */
+.splash {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+  background: linear-gradient(160deg, #0f766e 0%, #0b5c55 60%, #0a4f49 100%);
+  transition: opacity 520ms var(--ease);
+}
+.splash-out { opacity: 0; pointer-events: none; }
+.splash-inner { animation: splashIn 640ms var(--ease) both; }
+@keyframes splashIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes splashBar { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.splash-bar { animation: splashBar 1300ms var(--ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .splash-bar { animation: none; } }
